@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Te enviaron un protocolo en Entono</title>
+  <meta name="description" content="Toca para ver sus canciones y guardarlo.">
+  <meta property="og:title" content="Te enviaron un protocolo en Entono">
+  <meta property="og:description" content="Toca para ver sus canciones y guardarlo.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="/logo.svg" width="80" height="80" alt="">
+    <div id="recibido" hidden>
+      <h1>Te enviaron un protocolo</h1>
+      <p>Ábrelo en Entono para ver sus canciones y guardarlo.</p>
+      <a class="boton" id="abrir">Abrir en Entono</a>
+      <section>
+        <h2>¿No se abre?</h2>
+        <p>Si no tienes la app, pídesela a quien te lo envió. Después vuelve a tocar el enlace.</p>
+      </section>
+    </div>
+    <div id="incompleto">
+      <h1>A este enlace le falta el código</h1>
+      <p>Pídele a quien te lo envió que lo envíe otra vez.</p>
+    </div>
+  </main>
+  <script>
+    // El código viene después de «#»: el navegador no lo envía a nadie.
+    function mostrar() {
+      const codigo = location.hash.slice(1).toUpperCase();
+      const sirve = /^[A-Z0-9]{8}$/.test(codigo);
+      document.getElementById('recibido').hidden = !sirve;
+      document.getElementById('incompleto').hidden = sirve;
+      if (!sirve) return;
+      document.getElementById('abrir').href = 'com.entono.entono://protocolo/#' + codigo;
+    }
+    addEventListener('hashchange', mostrar);
+    mostrar();
+  </script>
+</body>
+</html>
