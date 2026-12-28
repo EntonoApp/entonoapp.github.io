@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.entono.entono",
+      "sha256_cert_fingerprints": [
+        "B1:49:78:05:7F:B0:D4:F3:7C:4B:19:4C:34:DB:09:31:0C:E1:75:60:69:78:74:B6:25:BB:72:2A:A2:61:B6:0A"
+      ]
+    }
+  }
+]

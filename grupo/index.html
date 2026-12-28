@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Te invitaron a un grupo en Entono</title>
+  <meta name="description" content="Toca para entrar y ver sus canciones y protocolos.">
+  <meta property="og:title" content="Te invitaron a un grupo en Entono">
+  <meta property="og:description" content="Toca para entrar y ver sus canciones y protocolos.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">E</div>
+    <div id="invitacion" hidden>
+      <h1>Te invitaron a un grupo</h1>
+      <p>Ábrelo en Entono para ver sus canciones y protocolos.</p>
+      <a class="boton" id="abrir">Abrir en Entono</a>
+      <section>
+        <h2>¿No se abre?</h2>
+        <p>Si no tienes la app, pídesela a quien te invitó. Después vuelve a tocar el enlace.</p>
+        <p>También puedes entrar en Perfil, abrir Grupos, tocar «Tengo un código» y escribir:</p>
+        <p class="codigo" id="codigo"></p>
+      </section>
+    </div>
+    <div id="incompleto">
+      <h1>A este enlace le falta el código</h1>
+      <p>Pídele a quien te invitó que lo envíe otra vez.</p>
+    </div>
+  </main>
+  <script>
+    // El código viene después de «#»: el navegador no lo envía a nadie.
+    function mostrar() {
+      const codigo = location.hash.slice(1).toUpperCase();
+      const sirve = /^[A-Z0-9]{8}$/.test(codigo);
+      document.getElementById('invitacion').hidden = !sirve;
+      document.getElementById('incompleto').hidden = sirve;
+      if (!sirve) return;
+      document.getElementById('abrir').href = 'com.entono.entono://grupo/#' + codigo;
+      const texto = document.getElementById('codigo');
+      texto.textContent = codigo.slice(0, 4) + '-' + codigo.slice(4);
+    }
+    addEventListener('hashchange', mostrar);
+    mostrar();
+  </script>
+</body>
+</html>
