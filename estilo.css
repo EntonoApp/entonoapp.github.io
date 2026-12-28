@@ -22,10 +22,8 @@ body {
 }
 main { width: 100%; max-width: 420px; text-align: center; }
 .logo {
-  width: 72px; height: 72px; margin: 0 auto 24px; display: grid;
-  place-items: center; border-radius: 22px; color: #2e1a00;
-  background: linear-gradient(135deg, #ffb94f, #ff8a4c);
-  font-size: 38px; font-weight: 800; box-shadow: 0 0 40px #ff8a4c59;
+  display: block; width: 80px; height: 80px; margin: 0 auto 24px;
+  border-radius: 24%; box-shadow: 0 0 40px #ff8a4c40;
 }
 h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; text-wrap: balance; }
 p { margin: 0 0 16px; color: var(--muted); }
